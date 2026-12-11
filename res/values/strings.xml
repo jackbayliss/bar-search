@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bar Search</string>
+    <string name="service_description">Hold the bottom edge of the screen to open Google screen search. Swipes still go to the system gesture navigation.</string>
+</resources>
