@@ -1,63 +1,57 @@
-# Bar Search
+# Bar Search: Circle to Search for Chinese Region Android Phones
 
-Hold the bottom of your screen, circle anything, and search it with Google Lens.
+[![build](https://github.com/jackbayliss/bar-search/actions/workflows/build.yml/badge.svg)](https://github.com/jackbayliss/bar-search/actions/workflows/build.yml)
 
-- [Introduction](#introduction)
-- [Requirements](#requirements)
-- [Building](#building)
+**Get a Circle to Search style gesture on a Chinese (CN) version Android phone, without root.** Hold the bottom of your screen, circle anything, and search it with Google Lens.
+
+Bought a Chinese Honor phone and stuck with YOYO? This guide also covers [replacing YOYO with Google Gemini](#replace-yoyo-with-google-gemini-on-honor-phones).
+
+- [Why Bar Search?](#why-bar-search)
+- [Supported Phones](#supported-phones)
+- [Download](#download)
 - [Installation](#installation)
 - [Usage](#usage)
+- [Replace YOYO With Google Gemini on Honor Phones](#replace-yoyo-with-google-gemini-on-honor-phones)
+- [Frequently Asked Questions](#frequently-asked-questions)
+- [Building From Source](#building-from-source)
 - [How It Works](#how-it-works)
 - [Privacy](#privacy)
-- [Limitations](#limitations)
 
-## Introduction
+## Why Bar Search?
 
-Some Android phones ship without Circle to Search, and there is no setting to bring it back. Bar Search gives you the same gesture on those phones. Hold the gesture bar, draw around something, and Google Lens opens with just that part of the screen.
+Chinese region phones are often cheaper, or the only way to get a particular model. The catch is the software. On the Chinese Honor firmware we tested, the Android system service behind Circle to Search is missing entirely, so there is no setting to turn it on, even with the Google app installed.
 
-It doesn't need root or a replacement launcher, and your usual home, back, and recents gestures keep working.
+Bar Search brings the gesture back:
 
-Bar Search was built for the Chinese version of the Honor Magic 9 Pro running MagicOS 11, which is the only phone it has been tested on so far.
+- **Circle, scribble, or tap** anything on your screen to search it with Google Lens
+- **No root**, bootloader unlocking, or global ROM
+- **Keeps your gestures**, so home, back, and recents work as normal
+- **Tiny and private**, with no ads, no tracking, and no internet permission
 
-## Requirements
+## Supported Phones
 
-To run Bar Search, you need:
+| Phone | Software | Status |
+| --- | --- | --- |
+| Honor Magic 9 Pro (Chinese version) | MagicOS 11 | Tested and working |
+| Other Android phones | Android 11 or newer | Not tested yet |
 
-- Android 11 or newer
-- The [Google app](https://play.google.com/store/apps/details?id=com.google.android.googlequicksearchbox), which provides Google Lens
-- Gesture navigation
+Nothing in Bar Search is specific to Honor, so it may also work on Chinese versions of phones from Xiaomi, Redmi, OnePlus, OPPO, vivo, and realme. If you try one, please open an issue and share how it went.
 
-To build it, you need:
+Your phone needs gesture navigation and a working [Google app](https://play.google.com/store/apps/details?id=com.google.android.googlequicksearchbox), which provides Google Lens.
 
-- JDK 17 or newer
-- Android SDK Platform 36
-- Android SDK Build Tools 35.0.0
+## Download
 
-## Building
+Every change is built automatically by GitHub Actions:
 
-There is no Gradle and there are no dependencies. A single script compiles, packages, and signs the app:
+1. Open the [latest builds](https://github.com/jackbayliss/bar-search/actions/workflows/build.yml) and select the most recent successful one.
+2. Download **bar-search** under **Artifacts**. You need to be signed in to GitHub.
+3. Unzip it to get `bar-search.apk`.
 
-```shell
-./build.sh
-```
-
-This creates `bar-search.apk` in the project root. On Windows, run the script from Git Bash.
-
-The script looks for the Android SDK in its usual locations. If yours lives somewhere else, set `ANDROID_HOME`:
-
-```shell
-ANDROID_HOME=/path/to/sdk ./build.sh
-```
-
-You may use the `BUILD_TOOLS_VERSION` and `PLATFORM_VERSION` variables to build with different SDK versions.
-
-### Signing
-
-The first build creates a `debug.keystore` file and signs the app with it. Later builds reuse it. The keystore is ignored by Git, so keep a copy somewhere safe: Android only installs an update if it was signed with the same key as the version already on the phone.
+You may also [build it yourself](#building-from-source).
 
 ## Installation
 
-Install the app over USB, or copy the APK to your phone and open it:
+Copy the APK to your phone and open it, or install it over USB:
 
 ```shell
 adb install -r bar-search.apk
@@ -70,11 +64,9 @@ Then, turn it on:
 
 If Android says the setting is restricted, open the app's info page in Settings, choose **Allow restricted settings** from the menu, and try again.
 
-You only need to do this once. The service starts again by itself when the phone restarts.
+### Stop Your Phone Closing Bar Search
 
-### Honor Phones
-
-MagicOS closes background apps aggressively, which can stop the gesture from working. To prevent this, open **Settings > Battery > App launch**, set Bar Search to **Manage manually**, and leave all three options on.
+Chinese Android software closes background apps aggressively, which can stop the gesture from working. On Honor phones, open **Settings > Battery > App launch**, set Bar Search to **Manage manually**, and leave all three options on. Other brands have a similar auto-start or battery setting.
 
 ## Usage
 
@@ -86,6 +78,90 @@ Hold the middle of the bottom edge until you feel a tick. The screen freezes, an
 | Tap | Searches the area around your finger |
 | Back, or the ✕ | Closes without searching |
 
+## Replace YOYO With Google Gemini on Honor Phones
+
+On Chinese Honor phones, YOYO takes over as the voice assistant and switches itself back on if you change it. Turning YOYO off first lets Google take its place, so holding the power button opens Gemini. Bar Search doesn't need this, but the two work well together.
+
+This was tested on the Chinese Honor Magic 9 Pro with MagicOS 11. It doesn't need root, and nothing is uninstalled.
+
+> [!WARNING]
+> Honor's AI call features, such as call summaries and automatic answering, rely on YOYO and will stop working.
+
+You need a computer with [adb](https://developer.android.com/tools/adb), and USB debugging turned on in your phone's developer options.
+
+First, install the Google and Gemini apps, and choose Google as the digital assistant in your phone's default app settings. Then, turn off YOYO and hand its role to Google:
+
+```shell
+adb shell pm disable-user --user 0 com.hihonor.magicvoice
+adb shell settings put secure voice_interaction_service com.google.android.googlequicksearchbox/com.google.android.voiceinteraction.GsaVoiceInteractionService
+adb shell am force-stop com.google.android.googlequicksearchbox
+```
+
+Finally, open **Settings > Battery > App launch** and set both Google and Gemini to **Manage manually** with all three options on. Without this, the phone closes Google in the background and the power button only works some of the time.
+
+The change survives a restart, but a major system update could bring YOYO back. If it does, run the commands again.
+
+### Bringing YOYO Back
+
+```shell
+adb shell pm enable com.hihonor.magicvoice
+adb shell settings put secure voice_interaction_service com.hihonor.magicvoice/com.hihonor.magicvoice.voiceui.service.MagicVoiceInteractionService
+```
+
+## Frequently Asked Questions
+
+### Why doesn't Circle to Search work on my Chinese phone?
+
+Circle to Search needs support built into the phone's software, and Google only offers it on selected models. Installing the Google app doesn't add the missing part. Bar Search doesn't need it, because it takes its own screenshot and sends your selection to Google Lens.
+
+### Is this the real Circle to Search?
+
+No. It's an independent app with a similar gesture, and the results come from Google Lens.
+
+### Do I need root or a global ROM?
+
+No. Bar Search is a normal app that you can uninstall at any time.
+
+### Do I need a computer?
+
+Not for Bar Search. You only need one to turn off YOYO.
+
+### Can I use "Hey Google" on a Chinese Honor phone?
+
+Not on the phone we tested. Listening for "Hey Google" needs a permission that Android only gives to apps built into the firmware, and the Google app isn't built in on that version. Holding the power button works instead.
+
+### Why do links, notifications, or apps stall on my Chinese Honor phone?
+
+Honor's battery manager freezes apps in the background. In our testing it left Chrome showing blank pages when opening links. Setting the affected app to **Manage manually** under **Settings > Battery > App launch** fixed it.
+
+### Why can't I search some apps?
+
+Apps that block screenshots, such as many banking apps, can't be searched.
+
+### Why did searches stop opening?
+
+Bar Search opens a specific screen inside the Google app. If a Google update renames it, the `LENS` constant in `BarHoldService` needs updating. Please open an issue if this happens.
+
+## Building From Source
+
+There is no Gradle and there are no dependencies. You need JDK 17 or newer, Android SDK Platform 36, and Android SDK Build Tools 35.0.0. A single script compiles, packages, and signs the app:
+
+```shell
+./build.sh
+```
+
+This creates `bar-search.apk` in the project root. On Windows, run the script from Git Bash. If the script can't find your Android SDK, set `ANDROID_HOME` to its location.
+
+### Signing
+
+The first build creates a `debug.keystore` file, and later builds reuse it. Keep a copy somewhere safe: Android only installs an update if it was signed with the same key as the version already on the phone.
+
+GitHub Actions signs each build with a new key by default, so you would need to uninstall the app before installing a newer build. To use your own key instead, add it to the repository as a secret:
+
+```shell
+base64 < debug.keystore | gh secret set KEYSTORE_BASE64
+```
+
 ## How It Works
 
 Bar Search is an accessibility service, because that is how Android lets an ordinary app draw over the screen, take a screenshot, and perform a tap.
@@ -93,13 +169,6 @@ Bar Search is an accessibility service, because that is how Android lets an ordi
 1. **The strip.** `BarHoldService` places an invisible strip over the middle of the bottom edge. Holding it for 450 ms starts a search. Swipes are left to the system's gesture navigation, and quick taps are passed through to the app underneath.
 2. **The circle.** The service takes a screenshot and hands it to `CircleView`, which shows it full screen and turns your drawing into a rectangle.
 3. **The search.** The selected area is cropped, saved as a PNG, and shared with Google Lens through `ShotProvider`.
-
-| File | Purpose |
-| --- | --- |
-| `BarHoldService.java` | Detects the hold, takes the screenshot, and opens Lens |
-| `CircleView.java` | Draws the overlay and handles the selection |
-| `ShotProvider.java` | Gives Lens read access to the selected image |
-| `SetupActivity.java` | Opens Accessibility settings from the app icon |
 
 The hold time and the size of the strip are constants at the top of `BarHoldService`.
 
@@ -111,9 +180,6 @@ A screenshot is only taken when you hold the bar. The full image stays in memory
 
 The service does not read the text or contents of your other apps.
 
-## Limitations
+---
 
-- Apps that block screenshots, such as banking apps, can't be searched.
-- Bar Search opens a specific screen inside the Google app. If Google renames it, searches will stop opening until `LENS` is updated in `BarHoldService`.
-
-Bar Search is not affiliated with Google or Honor. Circle to Search and Google Lens are trademarks of Google LLC.
+Bar Search is not affiliated with Google or Honor. Circle to Search, Gemini, and Google Lens are trademarks of Google LLC.
