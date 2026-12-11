@@ -5,6 +5,8 @@ cd "$(dirname "$0")"
 
 BUILD_TOOLS_VERSION="${BUILD_TOOLS_VERSION:-35.0.0}"
 PLATFORM_VERSION="${PLATFORM_VERSION:-36}"
+VERSION_CODE="${VERSION_CODE:-1}"
+VERSION_NAME="${VERSION_NAME:-1.0}"
 
 fail() {
     echo "Error: $1" >&2
@@ -63,6 +65,7 @@ rm -rf build && mkdir -p build/gen build/classes build/dex
 "$AAPT2" compile --dir res -o build/res.zip
 "$AAPT2" link -o build/unsigned.apk -I "$ANDROID_JAR" \
     --manifest AndroidManifest.xml --java build/gen \
+    --version-code "$VERSION_CODE" --version-name "$VERSION_NAME" \
     --min-sdk-version 30 --target-sdk-version 35 build/res.zip
 
 "$JAVAC" -source 11 -target 11 -Xlint:-options -encoding UTF-8 \

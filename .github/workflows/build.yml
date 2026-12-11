@@ -3,11 +3,15 @@ name: build
 on:
   push:
     branches: [main]
+    paths-ignore: ['**.md']
   pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
+
+env:
+  VERSION: 1.0.${{ github.run_number }}
 
 jobs:
   apk:
@@ -32,6 +36,9 @@ jobs:
         run: echo "$KEYSTORE_BASE64" | base64 --decode > debug.keystore
 
       - name: Build APK
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+          VERSION_NAME: ${{ env.VERSION }}
         run: ./build.sh
 
       - name: Upload APK
@@ -40,3 +47,29 @@ jobs:
           name: bar-search
           path: bar-search.apk
           if-no-files-found: error
+
+  release:
+    needs: apk
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download APK
+        uses: actions/download-artifact@v8
+        with:
+          name: bar-search
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create "v$VERSION" bar-search.apk \
+            --target "$GITHUB_SHA" \
+            --title "Bar Search $VERSION" \
+            --generate-notes \
+            --latest

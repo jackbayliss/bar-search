@@ -41,13 +41,9 @@ Your phone needs gesture navigation and a working [Google app](https://play.goog
 
 ## Download
 
-Every change is built automatically by GitHub Actions:
+**[Download the latest APK](https://github.com/jackbayliss/bar-search/releases/latest/download/bar-search.apk)**
 
-1. Open the [latest builds](https://github.com/jackbayliss/bar-search/actions/workflows/build.yml) and select the most recent successful one.
-2. Download **bar-search** under **Artifacts**. You need to be signed in to GitHub.
-3. Unzip it to get `bar-search.apk`.
-
-You may also [build it yourself](#building-from-source).
+Every change to the app is built by GitHub Actions and published automatically. You can find older versions on the [releases page](https://github.com/jackbayliss/bar-search/releases), or [build it yourself](#building-from-source).
 
 ## Installation
 
@@ -156,7 +152,7 @@ This creates `bar-search.apk` in the project root. On Windows, run the script fr
 
 The first build creates a `debug.keystore` file, and later builds reuse it. Keep a copy somewhere safe: Android only installs an update if it was signed with the same key as the version already on the phone.
 
-GitHub Actions signs each build with a new key by default, so you would need to uninstall the app before installing a newer build. To use your own key instead, add it to the repository as a secret:
+GitHub Actions needs the same key to publish releases that install as updates. Without it, each release is signed with a new key. If you fork this repository, add your key as a secret:
 
 ```shell
 base64 < debug.keystore | gh secret set KEYSTORE_BASE64
