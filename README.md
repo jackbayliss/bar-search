@@ -4,6 +4,10 @@
 
 **Get a Circle to Search style gesture on a Chinese (CN) version Android phone, without root.** Hold the bottom of your screen, circle anything, and search it with Google Lens.
 
+<p align="center">
+    <img src="art/demo.gif" width="320" alt="Holding the gesture bar on a Chinese Honor phone, circling a painting, and Google Lens identifying it as The Starry Night">
+</p>
+
 Bought a Chinese Honor phone and stuck with YOYO? This guide also covers [replacing YOYO with Google Gemini](#replace-yoyo-with-google-gemini-on-honor-phones).
 
 - [Why Bar Search?](#why-bar-search)
