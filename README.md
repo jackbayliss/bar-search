@@ -16,6 +16,7 @@ Bought a Chinese Honor phone and stuck with YOYO? This guide also covers [replac
 - [Building From Source](#building-from-source)
 - [How It Works](#how-it-works)
 - [Privacy](#privacy)
+- [License](#license)
 
 ## Why Bar Search?
 
@@ -176,6 +177,8 @@ A screenshot is only taken when you hold the bar. The full image stays in memory
 
 The service does not read the text or contents of your other apps.
 
----
+## License
+
+Bar Search is open-sourced software licensed under the [MIT license](LICENSE.md).
 
 Bar Search is not affiliated with Google or Honor. Circle to Search, Gemini, and Google Lens are trademarks of Google LLC.
