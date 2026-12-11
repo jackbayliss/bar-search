@@ -126,9 +126,9 @@ No. Bar Search is a normal app that you can uninstall at any time.
 
 Not for Bar Search. You only need one to turn off YOYO.
 
-### Can I use "Hey Google" on a Chinese Honor phone?
+### How do I turn off YOYO on my Honor phone?
 
-Not on the phone we tested. Listening for "Hey Google" needs a permission that Android only gives to apps built into the firmware, and the Google app isn't built in on that version. Holding the power button works instead.
+Follow [Replace YOYO With Google Gemini](#replace-yoyo-with-google-gemini-on-honor-phones). It takes three commands, doesn't need root, and can be undone. Afterwards, holding the power button opens Gemini instead of YOYO.
 
 ### Why do links, notifications, or apps stall on my Chinese Honor phone?
 
