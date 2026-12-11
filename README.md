@@ -88,9 +88,11 @@ This was tested on the Chinese Honor Magic 9 Pro with MagicOS 11. It doesn't nee
 > [!WARNING]
 > Honor's AI call features, such as call summaries and automatic answering, rely on YOYO and will stop working.
 
-You need a computer with [adb](https://developer.android.com/tools/adb), and USB debugging turned on in your phone's developer options.
+First, install the Google and Gemini apps, and choose Google as the digital assistant in your phone's default app settings. Then, turn off YOYO [with a computer](#with-a-computer) or [on the phone itself](#without-a-computer-using-shizuku).
 
-First, install the Google and Gemini apps, and choose Google as the digital assistant in your phone's default app settings. Then, turn off YOYO and hand its role to Google:
+### With a Computer
+
+You need [adb](https://developer.android.com/tools/adb) on your computer, and USB debugging turned on in your phone's developer options. Connect the phone, then turn off YOYO and hand its role to Google:
 
 ```shell
 adb shell pm disable-user --user 0 com.hihonor.magicvoice
@@ -98,11 +100,44 @@ adb shell settings put secure voice_interaction_service com.google.android.googl
 adb shell am force-stop com.google.android.googlequicksearchbox
 ```
 
-Finally, open **Settings > Battery > App launch** and set both Google and Gemini to **Manage manually** with all three options on. Without this, the phone closes Google in the background and the power button only works some of the time.
+Then, [keep Google running](#keep-google-running).
+
+### Without a Computer, Using Shizuku
+
+[Shizuku](https://shizuku.rikka.app/) lets other apps run the same commands directly on your phone, without root.
+
+> [!NOTE]
+> We have only tested the computer method so far. If you try this one, please open an issue and share how it went.
+
+1. Install [Shizuku](https://shizuku.rikka.app/download/) and [aShell You](https://f-droid.org/en/packages/in.hridayan.ashell), a free, open source app for running commands.
+2. Turn on **Wireless debugging** in your phone's developer options. You need to be connected to Wi-Fi.
+3. Open Shizuku and follow its [wireless debugging steps](https://shizuku.rikka.app/guide/setup/) to pair and start it.
+4. Open aShell You, choose to run commands on this device, and allow it to use Shizuku.
+5. Run these commands one at a time:
+
+```shell
+pm disable-user --user 0 com.hihonor.magicvoice
+```
+
+```shell
+settings put secure voice_interaction_service com.google.android.googlequicksearchbox/com.google.android.voiceinteraction.GsaVoiceInteractionService
+```
+
+```shell
+am force-stop com.google.android.googlequicksearchbox
+```
+
+Shizuku stops when your phone restarts, but these changes don't depend on it. Once you're done, you may turn off Wireless debugging and uninstall both apps.
+
+### Keep Google Running
+
+Open **Settings > Battery > App launch** and set both Google and Gemini to **Manage manually** with all three options on. Without this, the phone closes Google in the background and the power button only works some of the time.
 
 The change survives a restart, but a major system update could bring YOYO back. If it does, run the commands again.
 
 ### Bringing YOYO Back
+
+Run these commands from a computer. If you're using Shizuku, leave out `adb shell`:
 
 ```shell
 adb shell pm enable com.hihonor.magicvoice
@@ -125,7 +160,7 @@ No. Bar Search is a normal app that you can uninstall at any time.
 
 ### Do I need a computer?
 
-Not for Bar Search. You only need one to turn off YOYO.
+No. Bar Search installs like any other app, and you can turn off YOYO on the phone itself [using Shizuku](#without-a-computer-using-shizuku).
 
 ### How do I turn off YOYO on my Honor phone?
 
